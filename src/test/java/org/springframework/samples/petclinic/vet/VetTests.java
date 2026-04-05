@@ -38,4 +38,57 @@ class VetTests {
 		assertThat(other.getId()).isEqualTo(vet.getId());
 	}
 
+	@Test
+	void addSpecialtyIncreasesCount() {
+		Vet vet = new Vet();
+		Specialty specialty = new Specialty();
+		specialty.setName("radiology");
+		vet.addSpecialty(specialty);
+		assertThat(vet.getNrOfSpecialties()).isEqualTo(1);
+	}
+
+	@Test
+	void getSpecialtiesReturnsSortedList() {
+		Vet vet = new Vet();
+		Specialty s1 = new Specialty();
+		s1.setName("radiology");
+		Specialty s2 = new Specialty();
+		s2.setName("dentistry");
+		vet.addSpecialty(s1);
+		vet.addSpecialty(s2);
+		assertThat(vet.getSpecialties().get(0).getName()).isEqualTo("dentistry");
+		assertThat(vet.getSpecialties().get(1).getName()).isEqualTo("radiology");
+	}
+
+	@Test
+	void nrOfSpecialtiesReturnsZeroByDefault() {
+		Vet vet = new Vet();
+		assertThat(vet.getNrOfSpecialties()).isZero();
+	}
+
+	@Test
+	void addDuplicateSpecialtyDoesNotDuplicate() {
+		Vet vet = new Vet();
+		Specialty specialty = new Specialty();
+		specialty.setName("surgery");
+		vet.addSpecialty(specialty);
+		vet.addSpecialty(specialty);
+		assertThat(vet.getNrOfSpecialties()).isEqualTo(1);
+	}
+
+	@Test
+	void getSpecialtiesReturnsAllAdded() {
+		Vet vet = new Vet();
+		Specialty s1 = new Specialty();
+		s1.setName("surgery");
+		Specialty s2 = new Specialty();
+		s2.setName("dentistry");
+		Specialty s3 = new Specialty();
+		s3.setName("radiology");
+		vet.addSpecialty(s1);
+		vet.addSpecialty(s2);
+		vet.addSpecialty(s3);
+		assertThat(vet.getSpecialties()).hasSize(3);
+	}
+
 }
