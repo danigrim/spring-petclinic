@@ -36,11 +36,6 @@ spec:
               value: postgres
             - name: SERVICE_BINDING_ROOT
               value: /bindings
-            - name: SPRING_APPLICATION_JSON
-              value: |
-                {
-                  "management.endpoint.health.probes.add-additional-paths": true
-                }
           ports:
             - name: http
               containerPort: 8080
